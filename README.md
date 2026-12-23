@@ -2,6 +2,9 @@
 
 Landing page estática de Betrafic, desarrollada con HTML, CSS y JavaScript puros.
 
+- Sitio publicado: https://betrafic.onrender.com
+- Repositorio: https://github.com/hugogarcia-art/betrafic
+
 ## Abrir en Visual Studio Code
 
 1. Abre esta carpeta en Visual Studio Code.
