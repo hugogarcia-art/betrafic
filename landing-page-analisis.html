@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ReenWhats — Captación, CRM y Remarketing por WhatsApp</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #3b82f6;
+      --success: #22c55e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; color: var(--text); background: var(--bg); }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    /* Header/Nav */
+    .landing-nav { padding: 1rem 2rem; background: white; position: sticky; top: 0; z-index: 100; }
+    .landing-brand { display: flex; align-items: center; gap: 0.5rem; }
+    .brand-mark { width: 24px; height: 24px; }
+    .brand-name { font-weight: 700; font-size: 1.25rem; }
+    .landing-nav-actions { margin-left: auto; display: flex; gap: 0.75rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 6px; font-size: 0.875rem; font-weight: 500; transition: background 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: transparent; border: 1px solid var(--muted); color: var(--muted); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    /* Hero */
+    .landing-hero { padding: 4rem 2rem; text-align: center; max-width: 960px; margin: 0 auto; }
+    .eyebrow { color: var(--primary); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .landing-title { font-size: 2.5rem; line-height: 1.2; margin: 1rem 0; }
+    .gradient-text { background: linear-gradient(135deg, var(--primary), #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .landing-subtitle { color: var(--muted); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2rem; line-height: 1.6; }
+    .landing-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    /* Stats */
+    .landing-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2rem; padding: 1rem; background: var(--card); border-radius: 12px; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--primary); margin-bottom: 0.25rem; }
+    .stat span { color: var(--muted); font-size: 0.875rem; }
+    /* Benefits */
+    .landing-benefits { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+    .landing-section-title { font-size: 1.75rem; text-align: center; margin-bottom: 2rem; }
+    .landing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .landing-card { padding: 1.5rem; background: var(--card); border-radius: 10px; transition: transform 0.2s; border: 1px solid #e2e8f0; }
+    .landing-card:hover { transform: translateY(-4px); }
+    .landing-card-icon { width: 32px; height: 32px; color: var(--success); margin-bottom: 1rem; }
+    /* Steps */
+    .landing-steps { padding: 3rem 2rem; background: var(--card); max-width: 960px; margin: 0 auto; }
+    .landing-steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .landing-step { text-align: center; }
+    .landing-step-number { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 0.75rem; }
+    /* Features */
+    .landing-features { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+    .landing-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+    .landing-feature-item { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+    .landing-feature-item svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
+    /* Testimonials */
+    .landing-testimonials { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+    .landing-testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .landing-testimonial { padding: 1rem; background: var(--card); border-radius: 8px; }
+    .landing-testimonial-author { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+    /* Pricing */
+    .landing-pricing { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+    .landing-pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: start; }
+    .landing-price-card { padding: 2rem; border: 1px solid #e2e8f0; border-radius: 10px; transition: border-color 0.2s; }
+    .landing-price-card.featured { border-color: var(--primary); position: relative; }
+    .landing-price-card.featured .landing-price-badge { position: absolute; top: 10px; right: 10px; background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.675rem; font-weight: 700; }
+    .landing-price-name { font-size: 1.25rem; margin: 1rem 0; }
+    .landing-price-amount { font-size: 2rem; color: var(--primary); margin: 0.5rem 0; }
+    .landing-price-amount span { font-size: 0.75rem; color: var(--muted); font-weight: normal; }
+    .landing-price-period { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .landing-price-features li { padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.875rem; }
+    .landing-price-features li:last-child { border-bottom: none; }
+    .landing-price-features svg { width: 14px; height: 14px; margin-right: 0.5rem; flex-shrink: 0; }
+    .landing-price-card.popular { transform: scale(1.02); }
+    /* CTA Final */
+    .landing-cta-final { padding: 4rem 2rem; text-align: center; }
+    .glass-strong { background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); padding: 2rem; border-radius: 16px; max-width: 600px; margin: 0 auto; }
+    .landing-cta-final h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+    .landing-cta-final p { color: var(--muted); margin-bottom: 2rem; }
+    .landing-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    /* Footer */
+    .landing-footer { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.875rem; background: #f1f5f9; }
+    /* Skills Section */
+    .skills-section { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+    .skills-section h2 { text-align: center; font-size: 1.75rem; margin-bottom: 2rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-card { padding: 1.5rem; background: var(--card); border-radius: 10px; text-align: center; border: 1px solid #e2e8f0; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: var(--primary); }
+    .skill-icon { width: 48px; height: 48px; margin: 0 auto 1rem; }
+    .skill-card h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .skill-card p { color: var(--muted); font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="landing-nav">
+    <div class="landing-brand">
+      <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span>
+      <span class="brand-name">ReenWhats</span>
+    </div>
+    <div class="landing-nav-actions">
+      <a class="btn btn-sm" href="/login">Iniciar sesión</a>
+      <a class="btn btn-primary btn-sm" href="/registro">Crear cuenta gratis</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="landing-hero">
+    <div class="eyebrow">Integración para WhatsApp Business</div>
+    <h1 class="landing-title">Deja de perder clientes <br/><span class="gradient-text">por falta de seguimiento</span></h1>
+    <p class="landing-subtitle">ReenWhats organiza contactos y conversaciones entrantes, facilita el seguimiento comercial y ayuda a preparar audiencias y campañas. El envío masivo automatizado por WhatsApp aún no está disponible.</p>
+    <div class="landing-cta">
+      <a class="btn btn-primary" style="padding:14px 26px;font-size:14px" href="/registro">Empezar ahora <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="btn" style="padding:14px 26px;font-size:14px" href="/login">Ya tengo cuenta</a>
+    </div>
+    <div class="landing-stats">
+      <div><strong>WhatsApp</strong><span>Cloud API</span></div>
+      <div><strong>CRM</strong><span>seguimiento comercial</span></div>
+      <div><strong>Audiencias</strong><span>segmentos revisables</span></div>
+      <div><strong>Meta</strong><span>cuentas conectadas</span></div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="landing-benefits">
+    <div class="eyebrow" style="text-align:center">Beneficios</div>
+    <h2 class="landing-section-title">Todo lo que tu negocio necesita para no perder clientes</h2>
+    <div class="landing-grid">
+      <div class="landing-card" style="animation-delay:0ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></span><h3>Cada conversación, en contexto</h3><p>Los mensajes entrantes ayudan a completar el historial del contacto para que tu equipo dé seguimiento con contexto.</p></div>
+      <div class="landing-card" style="animation-delay:40ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><h3>Prioriza el seguimiento</h3><p>Clasifica contactos como calientes, fríos o compradores y organiza las próximas acciones comerciales.</p></div>
+      <div class="landing-card" style="animation-delay:80ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><h3>Todo el historial en un clic</h3><p>Fichas detalladas, notas, etapas y conversaciones. Cierra ventas más rápido con contexto real.</p></div>
+      <div class="landing-card" style="animation-delay:120ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><h3>Prepara campañas segmentadas</h3><p>Organiza audiencias y plantillas aprobadas, y revisa los destinatarios antes de una campaña.</p></div>
+      <div class="landing-card" style="animation-delay:160ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></span><h3>Consulta tus métricas</h3><p>Revisa la actividad disponible de mensajes, anuncios y ventas que hayas registrado.</p></div>
+      <div class="landing-card" style="animation-delay:160ms"><span class="landing-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3>Acceso organizado</h3><p>Gestiona espacios de trabajo y roles, y consulta el registro de actividad de tu equipo.</p></div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="landing-steps">
+    <div class="eyebrow" style="text-align:center">Cómo funciona</div>
+    <h2 class="landing-section-title">En 4 pasos, organiza tus conversaciones</h2>
+    <div class="landing-steps-grid">
+      <div class="landing-step" style="animation-delay:0ms"><div class="landing-step-number">01</div><h3>Conecta WhatsApp</h3><p>Vincula tu número de WhatsApp Business para recibir conversaciones.</p></div>
+      <div class="landing-step" style="animation-delay:45ms"><div class="landing-step-number">02</div><h3>Organiza contactos</h3><p>Consulta los datos y el historial de los clientes que escriben.</p></div>
+      <div class="landing-step" style="animation-delay:90ms"><div class="landing-step-number">03</div><h3>Prepara audiencias</h3><p>Crea segmentos y revisa la elegibilidad de tus contactos.</p></div>
+      <div class="landing-step" style="animation-delay:135ms"><div class="landing-step-number">04</div><h3>Revisa métricas</h3><p>Consulta los datos disponibles de tus conversaciones e integraciones.</p></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="landing-features">
+    <div class="eyebrow" style="text-align:center">Plataforma completa</div>
+    <h2 class="landing-section-title">Todo lo que ReenWhats pone a tu disposición</h2>
+    <div class="landing-features-grid">
+      <div class="landing-feature-item" style="animation-delay:0ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Captura automática de contactos desde WhatsApp</span></div>
+      <div class="landing-feature-item" style="animation-delay:30ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Clasificación con IA (calientes, fríos, compradores)</span></div>
+      <div class="landing-feature-item" style="animation-delay:60ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>CRM con fichas, notas y etapas comerciales</span></div>
+      <div class="landing-feature-item" style="animation-delay:90ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Preparación de campañas y audiencias</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Segmentos dinámicos por condiciones</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Automatizaciones con disparadores y acciones</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Analítica de mensajes y ventas registradas</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Gestión de archivos multimedia (hasta 200 MB)</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Multiempresa con roles y permisos</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Auditoría y trazabilidad de actividad</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Exportación de contactos y estadísticas</span></div>
+      <div class="landing-feature-item" style="animation-delay:120ms"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" style="color:#22c55e;flex:0 0 auto"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Modo claro y oscuro · Responsive</span></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="landing-testimonials">
+    <div class="eyebrow" style="text-align:center">Control y transparencia</div>
+    <h2 class="landing-section-title">Información clara para tomar decisiones</h2>
+    <div class="landing-testimonials-grid">
+      <div class="landing-testimonial" style="animation-delay:0ms"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" style="color:#3b82f6;margin-bottom:10px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div class="landing-testimonial-author"><strong>Métricas con contexto</strong><span>La información visible depende de los mensajes, ventas e integraciones que registres o conectes.</span></div></div>
+      <div class="landing-testimonial" style="animation-delay:45ms"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" style="color:#3b82f6;margin-bottom:10px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div class="landing-testimonial-author"><strong>Audiencias revisables</strong><span>Consulta las condiciones y contactos elegibles de un segmento antes de preparar una campaña.</span></div></div>
+      <div class="landing-testimonial" style="animation-delay:90ms"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" style="color:#3b82f6;margin-bottom:10px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div class="landing-testimonial-author"><strong>Anuncios bajo tu control</strong><span>Los anuncios creados con ReenAds quedan pausados para que los revises antes de activarlos en Meta.</span></div></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="landing-pricing">
+    <div class="eyebrow" style="text-align:center">Planes</div>
+    <h2 class="landing-section-title">Elige el plan que impulsa tu negocio</h2>
+    <div class="landing-pricing-grid">
+      <div class="landing-price-card">
+        <div class="landing-price-name">Free</div>
+        <div class="landing-price-amount">0 <span>Bs</span></div>
+        <div class="landing-price-period">14 días de prueba</div>
+        <ul class="landing-price-features">
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Preparación de audiencias para campañas</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Descargar y exportar hasta 500 contactos</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Guardar contactos no registrados con 1 clic</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Clasificación automática de contactos</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> CRM básico con fichas y notas</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Captura automática de contactos</li>
+        </ul>
+        <a class="btn" style="width:100%;justify-content:center" href="/registro">Comenzar gratis</a>
+      </div>
+      <div class="landing-price-card featured popular">
+        <div class="landing-price-badge">Recomendado</div>
+        <div class="landing-price-name">Business</div>
+        <div class="landing-price-amount">119 <span>Bs/mes</span></div>
+        <div class="landing-price-period">Facturación mensual</div>
+        <ul class="landing-price-features">
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Clasificación automática con IA</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Preparación de campañas segmentadas</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Contactos de clientes se guardan automáticamente</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Exportar contactos ilimitado</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Segmentos dinámicos y automatizaciones</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Métricas de mensajes y ventas registradas</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;justify-content:center" href="/checkout?plan=business">Activar Business</a>
+      </div>
+      <div class="landing-price-card">
+        <div class="landing-price-badge">Para equipos</div>
+        <div class="landing-price-name">Premium</div>
+        <div class="landing-price-amount">599 <span>Bs/mes</span></div>
+        <div class="landing-price-period">Facturación mensual</div>
+        <ul class="landing-price-features">
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Herramientas de IA para clasificar contactos</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Exportar contactos ilimitado</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Preparación de audiencias y campañas</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Guardar contactos automáticamente</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> CRM completo con multiusuario</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Automatizaciones avanzadas</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg> Analítica avanzada y reportes</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;justify-content:center" href="/checkout?plan=premium">Activar Premium</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="landing-cta-final">
+    <div class="glass-strong landing-cta-box">
+      <h2>¿Listo para recuperar tus clientes?</h2>
+      <p>Crea tu espacio de trabajo en menos de un minuto. Sin datos ficticios, sin tarjeta de crédito.</p>
+      <div class="landing-cta">
+        <a class="btn btn-primary" style="padding:14px 26px;font-size:14px" href="/registro">Crear cuenta gratis <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <a class="btn" style="padding:14px 26px;font-size:14px" href="/login">Ya tengo cuenta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills-section">
+    <div class="glass-strong">
+      <h2>Mis Habilidades Desarrolladas</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><circle cx="15.5" cy="15.5" r="1.5"></circle></svg></div>
+          <h3>Diseño Gráfico</h3>
+          <p>Creación de identidades visuales, interfaces y materiales de marketing que comunican eficazmente y conectan con el público objetivo.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain"><path d="M21 16v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h11"></path><circle cx="12" cy="12" r="10"></circle></svg></div>
+          <h3>Neuro-Marketing</h3>
+          <p>Aplicación de principios neurológicos al marketing para comprender cómo el cerebro procesa estímulos publicitarios, optimizando mensajes para mayor impacto y conversión.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5.572"></path><line x1="13.5" y1="22" x2="13.5" y2="18"></line><line x1="5.5" y1="22" x2="5.5" y2="18"></line></svg></div>
+          <h3>Copywriting</h3>
+          <p>Redacción persuasiva que combina psicología, storytelling y técnicas de conversión para mensajes que capturan atención y motivan la acción.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code"><path d="M12 1v4"></path><path d="M12 19v4"></path><path d="m4.93 6.02-1.47 1.47a2 2 0 1 1-2.94-2.94l2.12-2.12"></path><path d="M2 12h4"></path><path d="M19 12h4"></path><path d="m6.02 4.93 1.47-1.47a2 2 0 1 1 2.94 2.94l-2.12 2.12"></path></svg></div>
+          <h3>DeveloperIA</h3>
+          <p>Desarrollo de soluciones de software integradas con inteligencia artificial, automatización de procesos y creación de herramientas que potencian la productividad y la toma de decisiones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <span>© 2026 ReenWhats. Plataforma SaaS para WhatsApp Business.</span>
+  </footer>
+
+</body>
+</html>
