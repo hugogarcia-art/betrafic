@@ -100,20 +100,26 @@ h2 { margin-bottom: 14px; font-size: clamp(32px, 4.2vw, 46px); font-weight: 700;
 .service-card:hover .service-arrow { color: var(--orange); transform: translate(2px,-2px); }
 
 /* Skills cards - improved design */
-.skill-card { position: relative; padding: 24px 20px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); transition: all .3s ease; z-index: 1; }
-.skill-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 12px 12px 0 0; transition: background .3s ease; }
-.skill-card:hover { transform: translateY(-6px) scale(1.02); border-color: var(--orange); background: linear-gradient(180deg, var(--card), var(--black-soft)); box-shadow: 0 12px 30px rgba(255,75,22,.15); }
+.skill-card { position: relative; padding: 24px 20px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); transition: all .4s cubic-bezier(.23,1,.32,1) z-index: 1; }
+.skill-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 12px 12px 0 0; transition: background .4s ease; }
+.skill-card:hover { transform: translateY(-8px) scale(1.03) translateZ(0); border-color: var(--orange); background: linear-gradient(180deg, var(--card), var(--black-soft)); box-shadow: 0 20px 50px rgba(255,75,22,.25), 0 0 0 1px rgba(255,75,22,.1); }
 .skill-card:hover::before { background: var(--orange); }
-.skill-card .skill-icon { width: 48px; height: 48px; margin: 0 auto 20px; filter: var(--orange); transition: transform .3s ease; }
-.skill-card:hover .skill-icon { transform: scale(1.1) rotate(10deg); }
-.skill-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--black); letter-spacing: -.02em; }
-.skill-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.skill-card.reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease .2s, transform .6s ease .4s; }
+.skill-card:active { transform: translateY(-4px) scale(1.01); }
+.skill-card .skill-icon { width: 48px; height: 48px; margin: 0 auto 20px; filter: var(--orange); transition: transform .4s ease, filter .3s ease; }
+.skill-card:hover .skill-icon { transform: scale(1.15) rotate(12deg); filter: drop-shadow(0 0 12px var(--orange)); }
+.skill-card:active .skill-icon { transform: scale(1) rotate(0deg); }
+.skill-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--black); letter-spacing: -.02em; transition: color .3s ease; }
+.skill-card:hover h3 { color: var(--orange); }
+.skill-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; transition: color .3s ease; }
+.skill-card:hover p { color: rgba(255,255,255,.7); }
+.skill-card.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease .2s, transform .8s ease .4s; }
 .skill-card.reveal.reveal-delay-1 { transition-delay: 0ms; }
 .skill-card.reveal.reveal-delay-2 { transition-delay: 100ms; }
-.skill-card.reveal.reveal-delay-3 { transition-delay: 200ms; }
-.skill-card.reveal.reveal-delay-4 { transition-delay: 300ms; }
+.skill-card.reveal.reveal-delay-3 { transition-delay: 250ms; }
+.skill-card.reveal.reveal-delay-4 { transition-delay: 400ms; }
 .skill-card.reveal.active { opacity: 1; transform: translateY(0); }
+.skill-card .skill-icon svg { transition: stroke-dashoffset .5s ease; }
+.skill-card:hover .skill-icon svg { stroke-dashoffset: 0; }
 
 .plans { overflow: hidden; background: #0b0909; }
 .plans-glow { position: absolute; top: 12%; left: 50%; width: 800px; height: 450px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(124,37,11,.17), transparent 68%); pointer-events: none; }
