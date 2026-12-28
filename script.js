@@ -212,12 +212,32 @@ if ((analyticsConfig.metaPixelId || analyticsConfig.ga4Id) && "IntersectionObser
     });
 }
 
-/* Portfolio gallery: show a clean placeholder until prueba01/02/03 are uploaded */
-document.querySelectorAll(".portfolio-shot img").forEach((img) => {
-  const markMissing = () => img.closest(".portfolio-shot")?.classList.add("is-missing");
-  img.addEventListener("error", markMissing);
-  if (img.complete && img.naturalWidth === 0) markMissing();
+/* Portfolio gallery: placeholder until prueba01/02/03 are uploaded; hide empty slots once any image exists */
+const portfolioGrid = document.querySelector(".portfolio-grid");
+const portfolioShots = Array.from(document.querySelectorAll(".portfolio-shot"));
+
+function syncPortfolio() {
+  const available = portfolioShots.filter((shot) => {
+    const img = shot.querySelector("img");
+    return !shot.classList.contains("is-missing") && img.naturalWidth > 0;
+  });
+  const hasMedia = available.length > 0;
+  portfolioShots.forEach((shot) => {
+    shot.hidden = hasMedia && !available.includes(shot);
+  });
+  if (portfolioGrid) portfolioGrid.dataset.count = hasMedia ? String(available.length) : "3";
+}
+
+portfolioShots.forEach((shot) => {
+  const img = shot.querySelector("img");
+  img.addEventListener("error", () => {
+    shot.classList.add("is-missing");
+    syncPortfolio();
+  });
+  img.addEventListener("load", syncPortfolio);
+  if (img.complete && img.naturalWidth === 0) shot.classList.add("is-missing");
 });
+syncPortfolio();
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox?.querySelector(".lightbox-img");

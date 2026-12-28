@@ -154,6 +154,9 @@ h2 { margin-bottom: 14px; font-size: clamp(32px, 4.2vw, 46px); font-weight: 700;
 /* Proof / portfolio gallery */
 .proof { background: linear-gradient(180deg, #0d0b0b, #120d0b 50%, #0d0b0b); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.portfolio-grid[data-count="1"] { grid-template-columns: minmax(0, 380px); justify-content: center; }
+.portfolio-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; }
+.portfolio-shot[hidden] { display: none; }
 .portfolio-shot { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: #14100f; cursor: zoom-in; text-align: left; transition: transform .35s cubic-bezier(.2,.75,.25,1), border-color .35s ease, box-shadow .35s ease; }
 .portfolio-shot:hover { transform: translateY(-6px); border-color: rgba(255,91,31,.45); box-shadow: 0 20px 45px rgba(0,0,0,.32), 0 10px 30px rgba(255,75,22,.1); }
 .portfolio-shot img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
