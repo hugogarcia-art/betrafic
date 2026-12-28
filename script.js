@@ -16,6 +16,12 @@ document.querySelectorAll("[data-plan]").forEach((link) => {
   }
 });
 
+document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+  link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(link.dataset.whatsapp)}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+});
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -54,6 +60,53 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => revealObserver.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+/* Animated proof counters */
+const formatNumber = (value) => new Intl.NumberFormat("es-BO").format(value);
+const counters = document.querySelectorAll(".counter[data-count]");
+const animateCounter = (el) => {
+  const target = Number(el.dataset.count) || 0;
+  const prefix = el.dataset.prefix || "";
+  const duration = 1400;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = `${prefix}${formatNumber(Math.round(target * eased))}`;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+if ("IntersectionObserver" in window) {
+  const counterObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach((el) => counterObserver.observe(el));
+}
+
+/* Highlight active nav link while scrolling */
+const navAnchors = Array.from(document.querySelectorAll(".nav-links > a[href^='#']"));
+const trackedSections = navAnchors
+  .map((anchor) => document.querySelector(anchor.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && trackedSections.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navAnchors.forEach((anchor) => {
+        anchor.classList.toggle("is-active", anchor.getAttribute("href") === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  trackedSections.forEach((section) => sectionObserver.observe(section));
 }
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
