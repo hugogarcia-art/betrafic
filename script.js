@@ -48,14 +48,20 @@ function loadAnalytics() {
 
 loadAnalytics();
 
-function trackLead(label) {
+function trackLead(label, value) {
+  const payload = { content_name: label, cta_label: label };
+  if (value) {
+    payload.value = value;
+    payload.currency = "BOB";
+  }
   if (window.fbq) {
-    window.fbq("track", "Lead", { content_name: label, cta_label: label });
+    window.fbq("track", "Lead", payload);
   }
   if (window.gtag) {
     window.gtag("event", "generate_lead", {
       event_label: label,
-      page_location: window.location.href
+      page_location: window.location.href,
+      ...(value ? { value, currency: "BOB" } : {})
     });
   }
 }
@@ -75,6 +81,7 @@ const planMessages = {
   pro: "Hola, quiero comenzar con el Plan Pro de Betrafic por 1.500 Bs. Me gustaría recibir más información.",
   ultra: "Hola, quiero comenzar con el Plan Ultra Premium de Betrafic por 7.500 Bs. Me gustaría recibir más información."
 };
+const planValues = { basico: 499, pro: 1500, ultra: 7500 };
 
 document.querySelectorAll("[data-plan]").forEach((link) => {
   const plan = link.dataset.plan;
@@ -94,7 +101,8 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
 /* Atribución de cada clic a WhatsApp y a la app ReenWhats */
 document.querySelectorAll("[data-plan], [data-whatsapp], .whatsapp-float").forEach((link) => {
   const label = link.dataset.cta || (link.dataset.plan ? `plan_${link.dataset.plan}` : "whatsapp");
-  link.addEventListener("click", () => trackLead(label));
+  const value = link.dataset.plan ? planValues[link.dataset.plan] : undefined;
+  link.addEventListener("click", () => trackLead(label, value));
 });
 
 document.querySelectorAll("[data-cta]:not([data-plan]):not([data-whatsapp])").forEach((link) => {
