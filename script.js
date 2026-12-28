@@ -230,12 +230,18 @@ function syncPortfolio() {
 
 portfolioShots.forEach((shot) => {
   const img = shot.querySelector("img");
+  let triedPng = false;
   img.addEventListener("error", () => {
+    if (!triedPng && img.src.endsWith(".jpg")) {
+      triedPng = true;
+      img.src = img.src.replace(/\.jpg$/, ".png");
+      return;
+    }
     shot.classList.add("is-missing");
     syncPortfolio();
   });
   img.addEventListener("load", syncPortfolio);
-  if (img.complete && img.naturalWidth === 0) shot.classList.add("is-missing");
+  if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event("error"));
 });
 syncPortfolio();
 
