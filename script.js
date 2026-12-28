@@ -1,5 +1,74 @@
 "use strict";
 
+/* =====================================================================
+   CONFIGURACIÓN DE ANALÍTICA
+   Pega aquí tus IDs para activar el seguimiento. Si los dejas vacíos,
+   el sitio funciona normalmente y no se carga ningún script externo.
+   ===================================================================== */
+const analyticsConfig = {
+  metaPixelId: "", // Ejemplo: "123456789012345"
+  ga4Id: ""        // Ejemplo: "G-XXXXXXXXXX"
+};
+
+function loadAnalytics() {
+  if (analyticsConfig.metaPixelId) {
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", analyticsConfig.metaPixelId);
+    window.fbq("track", "PageView");
+  }
+
+  if (analyticsConfig.ga4Id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", analyticsConfig.ga4Id, { send_page_view: true });
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.ga4Id}`;
+    document.head.appendChild(gaScript);
+  }
+}
+
+loadAnalytics();
+
+function trackLead(label) {
+  if (window.fbq) {
+    window.fbq("track", "Lead", { content_name: label, cta_label: label });
+  }
+  if (window.gtag) {
+    window.gtag("event", "generate_lead", {
+      event_label: label,
+      page_location: window.location.href
+    });
+  }
+}
+
+function trackCustom(eventName, label) {
+  if (window.fbq) {
+    window.fbq("trackCustom", eventName, { cta_label: label });
+  }
+  if (window.gtag) {
+    window.gtag("event", eventName, { event_label: label });
+  }
+}
+
 const whatsappNumber = "59167573862";
 const planMessages = {
   basico: "Hola, quiero comenzar con el Plan Básico de Betrafic por 499 Bs. Me gustaría recibir más información.",
@@ -22,6 +91,16 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   link.rel = "noopener noreferrer";
 });
 
+/* Atribución de cada clic a WhatsApp y a la app ReenWhats */
+document.querySelectorAll("[data-plan], [data-whatsapp], .whatsapp-float").forEach((link) => {
+  const label = link.dataset.cta || (link.dataset.plan ? `plan_${link.dataset.plan}` : "whatsapp");
+  link.addEventListener("click", () => trackLead(label));
+});
+
+document.querySelectorAll("[data-cta]:not([data-plan]):not([data-whatsapp])").forEach((link) => {
+  link.addEventListener("click", () => trackCustom("outbound_click", link.dataset.cta));
+});
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -42,8 +121,8 @@ navLinks.querySelectorAll("a").forEach((link) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-    setMenuOpen(false);
     menuToggle.focus();
+    setMenuOpen(false);
   }
 });
 
@@ -107,6 +186,22 @@ if ("IntersectionObserver" in window && trackedSections.length) {
     });
   }, { rootMargin: "-35% 0px -55% 0px" });
   trackedSections.forEach((section) => sectionObserver.observe(section));
+}
+
+/* Embudo: registra qué secciones ve cada visitante (solo si la analítica está activa) */
+if ((analyticsConfig.metaPixelId || analyticsConfig.ga4Id) && "IntersectionObserver" in window) {
+  const funnelObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      trackCustom("section_view", entry.target.id);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  ["servicios", "planes", "fundador", "skills", "reenwhats", "casos", "preguntas", "contacto"]
+    .forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) funnelObserver.observe(section);
+    });
 }
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
