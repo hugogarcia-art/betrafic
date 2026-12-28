@@ -6,34 +6,72 @@ Landing page estática de Betrafic, desarrollada con HTML, CSS y JavaScript puro
 - Aplicación propia: https://reenwhats-web.onrender.com/
 - Repositorio: https://github.com/hugogarcia-art/betrafic
 
-## Secciones
+## Páginas y secciones
 
-Hero → Servicios → Planes → Sobre nosotros → Habilidades (`#skills`) → ReenWhats (`#reenwhats`) → Prueba de trabajo (`#casos`) → Preguntas frecuentes → CTA final.
+- `index.html`: Hero → Servicios → **Proceso** → Planes → Sobre nosotros → Habilidades → ReenWhats → Prueba de trabajo → Preguntas frecuentes → CTA final + formulario corto.
+- `venta.html`: registro interno de ventas cerradas (no indexada).
+- `privacidad.html`: aviso de privacidad y cookies.
+- `aviso-legal.html`: titularidad y condiciones.
 
-- **Habilidades:** Diseño Gráfico, Neuro-Marketing, Copywriting y DeveloperIA.
-- **ReenWhats:** producto propio de captación y CRM por WhatsApp, enlazado desde el menú, la sección destacada, el demo, el FAQ y el footer. La sección incluye un demo interactivo del flujo (captación → clasificación IA → CRM) y reproduce automáticamente `assets/reenwhats-demo.mp4` (con `assets/reenwhats-demo.jpg` de portada) cuando grabes y subas tu video real.
-- **Portafolio:** galería de creatividades en `assets/prueba01.jpg`, `prueba02.jpg` y `prueba03.jpg` (también acepta `.png`), con lightbox. Las ranuras vacías se ocultan automáticamente cuando hay al menos una imagen.
-- **WhatsApp contextual:** cada botón lleva un mensaje prellenado según su sección (`data-whatsapp`), y los planes según `data-plan`.
+### Decisiones de planes y contacto
+
+- **Mini selector «¿Qué necesitas hoy?»** sobre los planes: resalta el plan recomendado y ofrece un enlace de WhatsApp con el mensaje prellenado; «Aún no lo tengo claro» lleva al formulario corto.
+- **Comparativa rápida** debajo de los planes (imágenes, videos, anuncios, gestión, web/CRM, IA, mantenimiento, pauta) con los mismos datos de las tarjetas.
+- **Proceso en 4 pasos**: Conversamos → Diseñamos → Lanzamos → Optimizamos.
+- **Alternativa a WhatsApp**: formulario corto en `#contacto` (nombre, contacto, plan y objetivo) que arma el mensaje y abre WhatsApp, registrando `Lead` con `cta_label: formulario_contacto`.
+- **WhatsApp contextual**: cada botón lleva un mensaje prellenado según su sección (`data-whatsapp`), y los planes según `data-plan`.
+
+### Personalización por rubro
+
+Sin crear páginas nuevas, añade el parámetro a la URL de tu anuncio:
+
+- `?rubro=mlm` (o `marketing-red`): cambia el titular, el párrafo del hero y los mensajes de WhatsApp para emprendedores MLM.
+- `?rubro=tienda` (o `comercio`, `tiendas`, `retail`): misma personalización para tiendas y comerciantes.
+
+El rubro se guarda en `sessionStorage` durante la sesión y se adjunta como `rubro` a los eventos de analítica y al CSV de ventas.
+
+### ReenWhats
+
+Producto propio de captación y CRM por WhatsApp, enlazado desde el menú, la sección destacada, el demo, el FAQ y el footer. El demo interactivo muestra el flujo (captación → clasificación IA → CRM) y **reproduce automáticamente `assets/reenwhats-demo.mp4`** (con `assets/reenwhats-demo.jpg` de portada) en cuanto grabes y subas tu video real.
+
+### Portafolio
+
+Galería de creatividades en `assets/prueba01.jpg`, `prueba02.jpg` y `prueba03.jpg` (también acepta `.png`), con lightbox. Las ranuras vacías se ocultan automáticamente cuando hay al menos una imagen.
 
 ## Analítica
 
 Compartida entre `index.html` y `venta.html` mediante `analytics.js` (`analyticsConfig`):
 
-- Meta Pixel: `4240831229530839` (con fallback `<noscript>` en `index.html` y `venta.html`)
-- Google Analytics 4: `G-1BWV4GMT77`
+| Plataforma | ID | Estado |
+|---|---|---|
+| Meta Pixel | `4240831229530839` | Activo (+ `<noscript>`) |
+| Google Analytics 4 | `G-1BWV4GMT77` | Activo |
+| TikTok Pixel | `tiktokPixelId: ""` | Opcional: pega tu ID para activar |
+| Google Ads | `googleAdsId` + `googleAdsConversionLabel` | Opcional: pega ambos para activar |
 
-Eventos enviados a ambas plataformas: `PageView`, `Lead` / `generate_lead` (con `cta_label`, `value` y `currency: BOB` en los planes), `Purchase` / `purchase` (venta cerrada), `section_view`, `outbound_click`, `portfolio_open` y `demo_step`. Los parámetros UTM, `fbclid` y `gclid` se guardan en `sessionStorage` y se adjuntan a cada evento como `traffic_source`.
+Eventos: `PageView`, `Lead` / `generate_lead` (con `cta_label`, `value`, `currency: BOB`), `Purchase` / `purchase` (venta cerrada), `section_view`, `outbound_click`, `portfolio_open`, `demo_step` y `plan_recommender`. Los parámetros UTM, `fbclid`, `gclid` y `rubro` se guardan en `sessionStorage` y se adjuntan a cada evento como `traffic_source` / `rubro`.
+
+Cada evento de Meta incluye un `event_id` único guardado en `sessionStorage` (`betrafic_event_ids`) junto con `fbp`/`fbc` de las cookies, listo para deduplicar con CAPI.
 
 ### Registrar una venta cerrada
 
-Abre `https://betrafic.onrender.com/venta.html` (página interna, excluida de `robots.txt` con `noindex`), elige el plan y el monto cobrado, y confirma. Se envía `Purchase` a Meta y `purchase` a GA4 con monto en BOB, plan y origen de campaña; el historial se guarda solo en el `localStorage` del navegador. También admite acceso rápido con `?plan=pro&monto=1500`.
+Abre `https://betrafic.onrender.com/venta.html` (excluida en `robots.txt` con `noindex`), elige el plan y el monto cobrado, y confirma. Envía `Purchase` a Meta y `purchase` a GA4 con monto en BOB, plan y origen; el historial se guarda solo en el `localStorage` del navegador. Admite `?plan=pro&monto=1500` y **Exportar CSV** para Looker Studio.
 
-Marca `purchase` como evento clave en GA4 y `Purchase` como evento de optimización en Meta para medir ingresos reales por campaña.
+Marca `purchase` como evento clave en GA4 y `Purchase` como evento de optimización en Meta.
+
+## Configuración pendiente en consolas externas
+
+Estas tareas dependen de tus accesos y no se resuelven desde el código:
+
+1. **Google Search Console:** verifica `betrafic.onrender.com` (método de etiqueta HTML: pega el `content` en el comentario del `<head>` de `index.html`; o sube el archivo HTML que te entregue Google a la raíz), envía `https://betrafic.onrender.com/sitemap.xml` y revisa *Rendimiento → Consultas*.
+2. **CAPI de Meta:** `TEST10762` es un **código de prueba de servidor**; no va en el Pixel del navegador (marcaría los eventos reales como prueba). Cuando tengas un endpoint CAPI con token, envía los mismos `event_id` que genera `analytics.js` para deduplicar y usa `TEST10762` solo durante las pruebas.
+3. **TikTok / Google Ads:** pega los IDs en `analyticsConfig` y configura las etiquetas de conversión en cada plataforma.
+4. **Looker Studio:** crea un informe con conectores de **GA4** (`generate_lead`, `purchase`), **Meta Ads** (eventos `Lead`, `Purchase`) y **Google Sheets** subiendo `betrafic-ventas.csv` (exportado desde `venta.html`) para cruzar ingresos por campaña, botón y rubro.
 
 ## Imágenes
 
 - Fotografías y creatividades en `assets/`. Las fotos originales tienen versión `.webp` con `<picture>` y atributos `width`/`height` para evitar saltos de layout.
-- Para publicar tus creatividades, guarda `prueba01.jpg`, `prueba02.jpg`, `prueba03.jpg` en `assets/` y sube la carpeta a GitHub.
+- Sube `prueba01.jpg`, `prueba02.jpg`, `prueba03.jpg` y, cuando grabes la demo, `reenwhats-demo.mp4` + `reenwhats-demo.jpg`.
 
 ## Abrir en Visual Studio Code
 

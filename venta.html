@@ -46,8 +46,10 @@
     .sale-list li:last-child { border-bottom: none; padding-bottom: 0; }
     .sale-list b { color: #eee9e6; }
     .sale-list span { color: #a39a95; }
-    .sale-clear { margin-top: 14px; padding: 0; border: 0; color: #a39a95; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
-    .sale-clear:hover { color: #ff9366; }
+    .sale-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+    .sale-clear, .sale-export { padding: 0; border: 0; color: #a39a95; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
+    .sale-clear:hover, .sale-export:hover { color: #ff9366; }
+    .sale-export { color: #ffad85; }
     @media (max-width: 860px) { .sale-grid { grid-template-columns: 1fr; } }
     @media (max-width: 520px) { .sale-main { padding: 34px 0 60px; } .sale-card { padding: 22px 18px; } .sale-row { grid-template-columns: 1fr; gap: 0; } .sale-tag { display: none; } }
   </style>
@@ -117,7 +119,7 @@
           <h2>Últimas ventas registradas</h2>
           <p class="sale-total" id="sale-total">Total: 0 Bs · 0 ventas</p>
           <ul class="sale-list" id="sale-list"></ul>
-          <button class="sale-clear" type="button" id="sale-clear">Borrar historial de este equipo</button>
+          <div class="sale-actions"><button class="sale-export" type="button" id="sale-export">Exportar CSV para Looker Studio ↓</button><button class="sale-clear" type="button" id="sale-clear">Borrar historial</button></div>
         </div>
       </aside>
     </div>
@@ -200,6 +202,7 @@
         plan: planLabel,
         amount,
         origin,
+        rubro: typeof pageRubro !== "undefined" ? pageRubro : "",
         client: document.getElementById("sale-client").value.trim().slice(0, 120),
         note: document.getElementById("sale-note").value.trim().slice(0, 300)
       });
@@ -218,6 +221,21 @@
       form.reset();
       syncAmount();
       planSelect.focus();
+    });
+
+    document.getElementById("sale-export").addEventListener("click", () => {
+      const sales = readSales();
+      if (!sales.length) { alert("Todavía no hay ventas registradas para exportar."); return; }
+      const headers = ["fecha", "hora", "plan", "monto_bs", "origen", "rubro", "cliente", "nota"];
+      const escape = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+      const rows = sales.map((sale) => [sale.date, sale.time, sale.plan, sale.amount, sale.origin, sale.rubro, sale.client, sale.note].map(escape).join(","));
+      const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "betrafic-ventas.csv";
+      link.click();
+      URL.revokeObjectURL(url);
     });
 
     document.getElementById("sale-clear").addEventListener("click", () => {

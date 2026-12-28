@@ -7,6 +7,42 @@ const planMessages = {
   ultra: "Hola, quiero comenzar con el Plan Ultra Premium de Betrafic por 7.500 Bs. Me gustaría recibir más información."
 };
 const planValues = { basico: 499, pro: 1500, ultra: 7500 };
+const planLabels = { basico: "Plan Básico", pro: "Plan Pro", ultra: "Plan Ultra Premium" };
+
+/* Personalización del titular y del mensaje de WhatsApp según ?rubro=mlm o ?rubro=tienda */
+const rubroContent = {
+  mlm: {
+    title: 'Impulsa tu negocio MLM con publicidad digital <span>e inteligencia artificial.</span>',
+    lead: "En Betrafic creamos campañas para atraer prospectos a tu oportunidad, contenidos que explican tu propuesta y herramientas de IA para dar seguimiento a cada contacto. Acompañamos a emprendedores de MLM que comercializan productos físicos.",
+    whatsapp: {
+      nav_whatsapp: "Hola, soy emprendedor MLM y quiero información sobre publicidad digital e IA para mi negocio.",
+      hero_whatsapp: "Hola, tengo un negocio MLM y quiero conversar sobre campañas para captar prospectos.",
+      cta_final_whatsapp: "Hola, quiero impulsar mi negocio MLM con Betrafic. ¿Podemos conversar?",
+      float_whatsapp: "Hola, quiero recibir información sobre campañas para mi negocio MLM."
+    }
+  },
+  tienda: {
+    title: 'Haz crecer tu tienda con publicidad digital <span>e inteligencia artificial.</span>',
+    lead: "En Betrafic diseñamos anuncios para que más personas conozcan tus productos, gestionamos campañas y desarrollamos herramientas de IA para atender consultas y organizar clientes. Acompañamos a comerciantes que venden productos físicos.",
+    whatsapp: {
+      nav_whatsapp: "Hola, tengo una tienda y quiero información sobre publicidad digital e IA.",
+      hero_whatsapp: "Hola, tengo una tienda y quiero conversar sobre anuncios para vender más productos.",
+      cta_final_whatsapp: "Hola, quiero hacer crecer mi tienda con Betrafic. ¿Podemos conversar?",
+      float_whatsapp: "Hola, quiero recibir información sobre publicidad para mi tienda."
+    }
+  }
+};
+if (typeof pageRubro !== "undefined" && rubroContent[pageRubro]) {
+  const variant = rubroContent[pageRubro];
+  const heroTitle = document.getElementById("hero-title");
+  const heroLead = document.querySelector(".hero-lead");
+  if (heroTitle) heroTitle.innerHTML = variant.title;
+  if (heroLead) heroLead.textContent = variant.lead;
+  Object.entries(variant.whatsapp).forEach(([cta, message]) => {
+    const link = document.querySelector(`[data-cta="${cta}"]`);
+    if (link) link.dataset.whatsapp = message;
+  });
+}
 
 document.querySelectorAll("[data-plan]").forEach((link) => {
   const plan = link.dataset.plan;
@@ -130,7 +166,7 @@ if ((analyticsConfig.metaPixelId || analyticsConfig.ga4Id) && "IntersectionObser
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.4 });
-  ["servicios", "planes", "fundador", "skills", "reenwhats", "casos", "preguntas", "contacto"]
+  ["servicios", "proceso", "planes", "fundador", "skills", "reenwhats", "casos", "preguntas", "contacto"]
     .forEach((id) => {
       const section = document.getElementById(id);
       if (section) funnelObserver.observe(section);
@@ -261,6 +297,77 @@ if (demoVideo && demoMock) {
   } else {
     probeDemoVideo();
   }
+}
+
+/* Mini selector "¿Qué necesitas hoy?" → resalta el plan y ofrece WhatsApp prellenado */
+const helperFeedback = document.getElementById("helper-feedback");
+document.querySelectorAll(".helper-option").forEach((button) => {
+  button.addEventListener("click", () => {
+    const choice = button.dataset.recommend;
+    trackCustom("plan_recommender", choice);
+    if (choice === "formulario") {
+      document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("contact-form")?.querySelector("input")?.focus({ preventScroll: true });
+      return;
+    }
+    document.querySelectorAll(".plan-card").forEach((card) => card.classList.remove("is-recommended"));
+    const card = document.querySelector(`[data-plan="${choice}"]`)?.closest(".plan-card");
+    card?.classList.add("is-recommended");
+    card?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!helperFeedback || !planMessages[choice]) return;
+    const message = planMessages[choice];
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    helperFeedback.hidden = false;
+    helperFeedback.innerHTML = "";
+    helperFeedback.append(document.createTextNode(`Te recomendamos el ${planLabels[choice]}. `));
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Escribir por WhatsApp ↗";
+    link.addEventListener("click", () => trackLead(`helper_${choice}_whatsapp`, planValues[choice]));
+    helperFeedback.append(link);
+  });
+});
+
+/* Alternativa al chat: formulario corto que abre WhatsApp con el mensaje ya armado */
+const contactForm = document.getElementById("contact-form");
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(contactForm);
+  const nombre = String(data.get("nombre") || "").trim();
+  const contacto = String(data.get("contacto") || "").trim();
+  const plan = String(data.get("plan") || "");
+  const mensaje = String(data.get("mensaje") || "").trim();
+  const rubroPrefix = pageRubro === "mlm" ? "Soy emprendedor MLM. " : pageRubro === "tienda" ? "Tengo una tienda. " : "";
+  const text = `Hola, soy ${nombre}${planLabels[plan] ? ` y me interesa el ${planLabels[plan]}` : ""}. ${rubroPrefix}Mi contacto es ${contacto}.${mensaje ? ` Objetivo: ${mensaje}` : ""} ¿Podemos conversar?`;
+  trackLead("formulario_contacto", planValues[plan]);
+  const note = document.getElementById("contact-form-note");
+  if (note) {
+    note.hidden = false;
+    note.textContent = "Abriendo WhatsApp con tu mensaje…";
+  }
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+});
+
+/* Aviso de cookies no intrusivo */
+const cookieBar = document.getElementById("cookie-bar");
+const cookieAccept = document.getElementById("cookie-accept");
+if (cookieBar && cookieAccept) {
+  const showCookieBar = () => {
+    cookieBar.hidden = false;
+    document.body.classList.add("cookie-visible");
+  };
+  try {
+    if (localStorage.getItem("betrafic_cookie_notice") !== "ok") showCookieBar();
+  } catch {
+    showCookieBar();
+  }
+  cookieAccept.addEventListener("click", () => {
+    cookieBar.hidden = true;
+    document.body.classList.remove("cookie-visible");
+    try { localStorage.setItem("betrafic_cookie_notice", "ok"); } catch {}
+  });
 }
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
