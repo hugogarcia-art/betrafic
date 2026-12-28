@@ -10,6 +10,29 @@ const analyticsConfig = {
   ga4Id: "G-1BWV4GMT77"
 };
 
+/* Captura el origen de la visita (UTM / clic de anuncio) para atribuir cada Lead */
+const trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+function getVisitSource() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const found = {};
+    trackingKeys.forEach((key) => {
+      const value = params.get(key);
+      if (value) found[key] = value.slice(0, 120);
+    });
+    if (Object.keys(found).length) {
+      sessionStorage.setItem("betrafic_source", JSON.stringify(found));
+      return found;
+    }
+    const saved = sessionStorage.getItem("betrafic_source");
+    return saved ? JSON.parse(saved) : {};
+  } catch {
+    return {};
+  }
+}
+const visitSource = getVisitSource();
+const trafficSource = visitSource.utm_source || (visitSource.fbclid ? "facebook" : visitSource.gclid ? "google" : "directo");
+
 function loadAnalytics() {
   if (analyticsConfig.metaPixelId) {
     (function (f, b, e, v, n, t, s) {
@@ -49,7 +72,7 @@ function loadAnalytics() {
 loadAnalytics();
 
 function trackLead(label, value) {
-  const payload = { content_name: label, cta_label: label };
+  const payload = { content_name: label, cta_label: label, traffic_source: trafficSource, ...visitSource };
   if (value) {
     payload.value = value;
     payload.currency = "BOB";
@@ -61,6 +84,8 @@ function trackLead(label, value) {
     window.gtag("event", "generate_lead", {
       event_label: label,
       page_location: window.location.href,
+      traffic_source: trafficSource,
+      ...visitSource,
       ...(value ? { value, currency: "BOB" } : {})
     });
   }
@@ -68,10 +93,10 @@ function trackLead(label, value) {
 
 function trackCustom(eventName, label) {
   if (window.fbq) {
-    window.fbq("trackCustom", eventName, { cta_label: label });
+    window.fbq("trackCustom", eventName, { cta_label: label, traffic_source: trafficSource, ...visitSource });
   }
   if (window.gtag) {
-    window.gtag("event", eventName, { event_label: label });
+    window.gtag("event", eventName, { event_label: label, traffic_source: trafficSource, ...visitSource });
   }
 }
 
