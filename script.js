@@ -6,7 +6,7 @@
    el sitio funciona normalmente y no se carga ningún script externo.
    ===================================================================== */
 const analyticsConfig = {
-  metaPixelId: "", // Ejemplo: "123456789012345"
+  metaPixelId: "4240831229530839",
   ga4Id: ""        // Ejemplo: "G-XXXXXXXXXX"
 };
 
