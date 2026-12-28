@@ -212,4 +212,47 @@ if ((analyticsConfig.metaPixelId || analyticsConfig.ga4Id) && "IntersectionObser
     });
 }
 
+/* Portfolio gallery: show a clean placeholder until prueba01/02/03 are uploaded */
+document.querySelectorAll(".portfolio-shot img").forEach((img) => {
+  const markMissing = () => img.closest(".portfolio-shot")?.classList.add("is-missing");
+  img.addEventListener("error", markMissing);
+  if (img.complete && img.naturalWidth === 0) markMissing();
+});
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox?.querySelector(".lightbox-img");
+const lightboxLabel = lightbox?.querySelector(".lightbox-label");
+const lightboxClose = lightbox?.querySelector(".lightbox-close");
+let lastFocused = null;
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  document.body.classList.remove("lightbox-open");
+  lightboxImg.removeAttribute("src");
+  lastFocused?.focus();
+}
+
+document.querySelectorAll(".portfolio-shot").forEach((shot) => {
+  shot.addEventListener("click", () => {
+    if (!lightbox || shot.classList.contains("is-missing")) return;
+    lastFocused = shot;
+    lightboxImg.src = shot.dataset.full;
+    lightboxImg.alt = shot.querySelector("img").alt;
+    lightboxLabel.textContent = shot.dataset.label || "";
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    trackCustom("portfolio_open", shot.dataset.label || "creatividad");
+    lightboxClose.focus();
+  });
+});
+
+lightboxClose?.addEventListener("click", closeLightbox);
+lightbox?.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+});
+
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
