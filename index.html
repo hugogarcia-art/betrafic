@@ -42,6 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="analytics.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -277,12 +278,39 @@
               <a class="button button-ghost" href="https://wa.me/59167573862" data-cta="reenwhats_whatsapp" data-whatsapp="Hola, quiero saber más sobre ReenWhats, la plataforma de captación y CRM por WhatsApp." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
             </div>
           </div>
-          <div class="spotlight-visual" aria-hidden="true">
-            <span class="spotlight-badge">REWHATS / APP</span>
-            <div class="spotlight-card">
-              <div class="spotlight-row"><i></i><span>Nuevo contacto · WhatsApp</span><b>Caliente</b></div>
-              <div class="spotlight-row"><i></i><span>Seguimiento comercial</span><b>CRM</b></div>
-              <div class="spotlight-row"><i></i><span>Audiencia segmentada</span><b>IA</b></div>
+          <div class="spotlight-visual">
+            <span class="spotlight-badge">REWHATS / DEMO</span>
+            <div class="demo-shell" id="reenwhats-demo">
+              <video class="demo-video" id="demo-video" controls muted loop playsinline preload="none" poster="assets/reenwhats-demo.jpg" hidden aria-label="Demostración en video de ReenWhats">
+                <source src="assets/reenwhats-demo.mp4" type="video/mp4">
+              </video>
+              <div class="demo-mock">
+                <div class="demo-mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>REENWHATS · FLUJO</span></div>
+                <div class="demo-steps" role="tablist" aria-label="Pasos de ReenWhats">
+                  <button class="demo-step is-active" type="button" role="tab" aria-selected="true" data-demo-step="1">1 · Captación</button>
+                  <button class="demo-step" type="button" role="tab" aria-selected="false" data-demo-step="2">2 · Clasificación IA</button>
+                  <button class="demo-step" type="button" role="tab" aria-selected="false" data-demo-step="3">3 · CRM</button>
+                </div>
+                <div class="demo-stage">
+                  <div class="demo-panel is-active" data-demo-panel="1" role="tabpanel">
+                    <div class="demo-chat-in"><b>Nuevo mensaje · WhatsApp</b><span>«Hola, quiero información de sus planes»</span></div>
+                    <div class="demo-chat-out"><span>¡Hola! ¿Qué negocio tienes y qué objetivo buscas?</span></div>
+                    <div class="demo-chip">Captura automática del contacto</div>
+                  </div>
+                  <div class="demo-panel" data-demo-panel="2" role="tabpanel" hidden>
+                    <div class="demo-tag-row"><span>Intención</span><b>Alta</b></div>
+                    <div class="demo-tag-row"><span>Rubro</span><b>Comercio</b></div>
+                    <div class="demo-tag-row"><span>Etiqueta IA</span><b>Contacto caliente</b></div>
+                    <div class="demo-chip">Clasificación automática por IA</div>
+                  </div>
+                  <div class="demo-panel" data-demo-panel="3" role="tabpanel" hidden>
+                    <div class="demo-crm-row"><i class="demo-dot is-hot"></i><span>Seguimiento comercial</span><b>Pendiente</b></div>
+                    <div class="demo-crm-row"><i class="demo-dot"></i><span>Audiencia segmentada</span><b>Lista</b></div>
+                    <div class="demo-chip">Historial y seguimiento en un solo lugar</div>
+                  </div>
+                </div>
+                <div class="demo-foot"><span>Vista interactiva del flujo</span><a href="https://reenwhats-web.onrender.com/" data-cta="reenwhats_app" target="_blank" rel="noopener noreferrer">Abrir la app <span aria-hidden="true">↗</span></a></div>
+              </div>
             </div>
             <span class="spotlight-index">B. / 02</span>
           </div>

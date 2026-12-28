@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0d0b0b">
+  <title>Registro de venta | Betrafic</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .sale-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .sale-tag { padding: 5px 10px; border: 1px solid rgba(255,75,22,.4); border-radius: 4px; color: #ffad85; background: rgba(255,75,22,.08); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .sale-back { color: #bcb3af; font-size: 12px; font-weight: 600; }
+    .sale-back:hover { color: var(--orange-light); }
+    .sale-main { padding: 56px 0 90px; }
+    .sale-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; align-items: start; }
+    .sale-card { padding: 32px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: linear-gradient(145deg, #171210, #100d0c); }
+    .sale-card h1 { margin-bottom: 12px; font-size: clamp(28px, 3.5vw, 40px); }
+    .sale-intro { margin-bottom: 26px; color: #bcb3af; font-size: 13px; line-height: 1.8; }
+    .sale-field { display: grid; gap: 7px; margin-bottom: 16px; }
+    .sale-field label { color: #e0d8d4; font-size: 12px; font-weight: 700; }
+    .sale-field small { color: #a39a95; font-size: 10px; }
+    .sale-field input, .sale-field select, .sale-field textarea { width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.14); border-radius: 7px; background: rgba(255,255,255,.035); color: white; font: inherit; font-size: 13px; }
+    .sale-field input::placeholder, .sale-field textarea::placeholder { color: #8b827e; }
+    .sale-field textarea { min-height: 68px; resize: vertical; }
+    .sale-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sale-submit { width: 100%; margin-top: 6px; }
+    .sale-result { margin-top: 20px; padding: 16px; border: 1px solid rgba(101,215,141,.35); border-radius: 8px; background: rgba(101,215,141,.08); color: #d7f5e2; font-size: 12px; line-height: 1.7; }
+    .sale-result[hidden] { display: none; }
+    .sale-result strong { display: block; margin-bottom: 4px; color: #8de5ad; font-size: 13px; }
+    .sale-result button { margin-top: 10px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 5px; color: white; background: rgba(255,255,255,.05); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .sale-side { display: grid; gap: 20px; }
+    .sale-note { padding: 22px; border: 1px solid rgba(255,75,22,.28); border-radius: 10px; background: rgba(255,75,22,.06); }
+    .sale-note h2 { margin-bottom: 8px; font-size: 15px; }
+    .sale-note p, .sale-note li { color: #bcb3af; font-size: 12px; line-height: 1.75; }
+    .sale-note ul { margin: 0; padding-left: 18px; }
+    .sale-history { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #120f0e; }
+    .sale-history h2 { margin-bottom: 6px; font-size: 15px; }
+    .sale-total { margin: 0 0 14px; color: #ffad85; font-size: 12px; font-weight: 700; }
+    .sale-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .sale-list li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 11px; }
+    .sale-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .sale-list b { color: #eee9e6; }
+    .sale-list span { color: #a39a95; }
+    .sale-clear { margin-top: 14px; padding: 0; border: 0; color: #a39a95; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
+    .sale-clear:hover { color: #ff9366; }
+    @media (max-width: 860px) { .sale-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .sale-main { padding: 34px 0 60px; } .sale-card { padding: 22px 18px; } .sale-row { grid-template-columns: 1fr; gap: 0; } .sale-tag { display: none; } }
+  </style>
+  <script src="analytics.js"></script>
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4240831229530839&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+  <a class="skip-link" href="#registro">Saltar al registro</a>
+  <header class="sale-header container">
+    <a class="wordmark" href="/" aria-label="Betrafic, ir al inicio">BETRA<span>FIC</span><i>.</i></a>
+    <span class="sale-tag">USO INTERNO</span>
+    <a class="sale-back" href="/">← Volver al sitio</a>
+  </header>
+  <main class="sale-main container" id="registro">
+    <div class="sale-grid">
+      <section class="sale-card" aria-labelledby="sale-title">
+        <p class="eyebrow">VENTA CERRADA · MEDICIÓN DE INGRESOS</p>
+        <h1 id="sale-title">Registra una <span>venta.</span></h1>
+        <p class="sale-intro">Al guardar el cobro se envía <strong>Purchase</strong> a Meta Pixel y <strong>purchase</strong> a GA4 con el monto en BOB y el origen de la campaña. Así los anuncios optimizan por clientes reales, no solo por mensajes.</p>
+        <form id="sale-form">
+          <div class="sale-field">
+            <label for="sale-plan">Plan contratado</label>
+            <select id="sale-plan" name="plan">
+              <option value="basico" data-value="499">Plan Básico — 499 Bs</option>
+              <option value="pro" data-value="1500">Plan Pro — 1.500 Bs</option>
+              <option value="ultra" data-value="7500">Plan Ultra Premium — 7.500 Bs</option>
+              <option value="otro">Otro / monto personalizado</option>
+            </select>
+          </div>
+          <div class="sale-row">
+            <div class="sale-field">
+              <label for="sale-amount">Monto cobrado (Bs)</label>
+              <input id="sale-amount" name="amount" type="number" min="1" step="0.01" inputmode="decimal" value="499" required>
+            </div>
+            <div class="sale-field">
+              <label for="sale-origin">Origen / campaña</label>
+              <input id="sale-origin" name="origin" type="text" maxlength="120" placeholder="Ej. instagram, facebook, directo">
+              <small>Se rellena automáticamente si vienes de un enlace UTM.</small>
+            </div>
+          </div>
+          <div class="sale-field">
+            <label for="sale-client">Cliente (opcional, solo local)</label>
+            <input id="sale-client" name="client" type="text" maxlength="120" placeholder="Nombre para tu registro interno">
+          </div>
+          <div class="sale-field">
+            <label for="sale-note">Nota (opcional, solo local)</label>
+            <textarea id="sale-note" name="note" maxlength="300" placeholder="Detalle del cierre, forma de pago, etc."></textarea>
+          </div>
+          <button class="button button-primary sale-submit" type="submit">Registrar venta y enviar evento</button>
+        </form>
+        <div class="sale-result" id="sale-result" role="status" hidden>
+          <strong>Venta registrada y evento enviado</strong>
+          <span id="sale-result-text"></span><br>
+          <button type="button" id="sale-again">Registrar otra venta</button>
+        </div>
+      </section>
+      <aside class="sale-side">
+        <div class="sale-note">
+          <h2>Cómo usarlo</h2>
+          <ul>
+            <li>Guarda esta página como favorito o marcador en tu navegador (no está en el menú público).</li>
+            <li>Registra la venta el mismo día del cobro para conservar la atribución de la visita.</li>
+            <li>El nombre y la nota quedan solo en este equipo; a Meta y GA4 solo se envían monto, plan y origen.</li>
+          </ul>
+        </div>
+        <div class="sale-history">
+          <h2>Últimas ventas registradas</h2>
+          <p class="sale-total" id="sale-total">Total: 0 Bs · 0 ventas</p>
+          <ul class="sale-list" id="sale-list"></ul>
+          <button class="sale-clear" type="button" id="sale-clear">Borrar historial de este equipo</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    "use strict";
+    const storageKey = "betrafic_sales";
+    const planNames = { basico: "Plan Básico", pro: "Plan Pro", ultra: "Plan Ultra Premium", otro: "Monto personalizado" };
+    const form = document.getElementById("sale-form");
+    const planSelect = document.getElementById("sale-plan");
+    const amountInput = document.getElementById("sale-amount");
+    const originInput = document.getElementById("sale-origin");
+    const resultBox = document.getElementById("sale-result");
+    const resultText = document.getElementById("sale-result-text");
+    const listEl = document.getElementById("sale-list");
+    const totalEl = document.getElementById("sale-total");
+
+    if (typeof visitSource !== "undefined") {
+      const detected = visitSource.utm_campaign || visitSource.utm_source || trafficSource;
+      if (detected && detected !== "directo") originInput.value = detected;
+    }
+
+    function preselectFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const plan = params.get("plan");
+      const amount = Number(params.get("monto"));
+      if (plan && planNames[plan]) planSelect.value = plan;
+      if (amount > 0) amountInput.value = String(amount);
+      else syncAmount();
+    }
+
+    function syncAmount() {
+      const selected = planSelect.options[planSelect.selectedIndex];
+      if (planSelect.value !== "otro" && selected?.dataset.value) amountInput.value = selected.dataset.value;
+    }
+
+    function readSales() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+
+    function renderHistory() {
+      const sales = readSales();
+      const total = sales.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      totalEl.textContent = `Total: ${new Intl.NumberFormat("es-BO", { maximumFractionDigits: 2 }).format(total)} Bs · ${sales.length} ${sales.length === 1 ? "venta" : "ventas"}`;
+      listEl.innerHTML = "";
+      sales.slice(-10).reverse().forEach((sale) => {
+        const li = document.createElement("li");
+        const left = document.createElement("span");
+        left.textContent = `${sale.date} · ${sale.plan}${sale.origin ? ` · ${sale.origin}` : ""}`;
+        const right = document.createElement("b");
+        right.textContent = `${new Intl.NumberFormat("es-BO", { maximumFractionDigits: 2 }).format(sale.amount)} Bs`;
+        li.append(left, right);
+        listEl.append(li);
+      });
+    }
+
+    planSelect.addEventListener("change", syncAmount);
+    preselectFromQuery();
+    renderHistory();
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const amount = Number(amountInput.value);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+      const planKey = planSelect.value;
+      const planLabel = planNames[planKey] || "Servicio Betrafic";
+      const origin = originInput.value.trim().slice(0, 120);
+      const context = { plan: planKey };
+      if (origin) context.utm_source = origin;
+
+      trackPurchase(amount, planLabel, context);
+
+      const sales = readSales();
+      sales.push({
+        date: new Date().toLocaleDateString("es-BO"),
+        time: new Date().toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" }),
+        plan: planLabel,
+        amount,
+        origin,
+        client: document.getElementById("sale-client").value.trim().slice(0, 120),
+        note: document.getElementById("sale-note").value.trim().slice(0, 300)
+      });
+      try { localStorage.setItem(storageKey, JSON.stringify(sales)); } catch {}
+
+      resultText.textContent = `${planLabel} · ${new Intl.NumberFormat("es-BO", { maximumFractionDigits: 2 }).format(amount)} Bs${origin ? ` · Origen: ${origin}` : ""}`;
+      resultBox.hidden = false;
+      document.getElementById("sale-client").value = "";
+      document.getElementById("sale-note").value = "";
+      renderHistory();
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("sale-again").addEventListener("click", () => {
+      resultBox.hidden = true;
+      form.reset();
+      syncAmount();
+      planSelect.focus();
+    });
+
+    document.getElementById("sale-clear").addEventListener("click", () => {
+      if (!confirm("¿Borrar el historial de ventas guardado en este navegador?")) return;
+      try { localStorage.removeItem(storageKey); } catch {}
+      renderHistory();
+    });
+  </script>
+</body>
+</html>

@@ -11,18 +11,24 @@ Landing page estática de Betrafic, desarrollada con HTML, CSS y JavaScript puro
 Hero → Servicios → Planes → Sobre nosotros → Habilidades (`#skills`) → ReenWhats (`#reenwhats`) → Prueba de trabajo (`#casos`) → Preguntas frecuentes → CTA final.
 
 - **Habilidades:** Diseño Gráfico, Neuro-Marketing, Copywriting y DeveloperIA.
-- **ReenWhats:** producto propio de captación y CRM por WhatsApp, enlazado desde el menú, la sección destacada, el FAQ y el footer.
+- **ReenWhats:** producto propio de captación y CRM por WhatsApp, enlazado desde el menú, la sección destacada, el demo, el FAQ y el footer. La sección incluye un demo interactivo del flujo (captación → clasificación IA → CRM) y reproduce automáticamente `assets/reenwhats-demo.mp4` (con `assets/reenwhats-demo.jpg` de portada) cuando grabes y subas tu video real.
 - **Portafolio:** galería de creatividades en `assets/prueba01.jpg`, `prueba02.jpg` y `prueba03.jpg` (también acepta `.png`), con lightbox. Las ranuras vacías se ocultan automáticamente cuando hay al menos una imagen.
 - **WhatsApp contextual:** cada botón lleva un mensaje prellenado según su sección (`data-whatsapp`), y los planes según `data-plan`.
 
 ## Analítica
 
-Configurada en `analyticsConfig` (`script.js`):
+Compartida entre `index.html` y `venta.html` mediante `analytics.js` (`analyticsConfig`):
 
-- Meta Pixel: `4240831229530839` (con fallback `<noscript>` en `index.html`)
+- Meta Pixel: `4240831229530839` (con fallback `<noscript>` en `index.html` y `venta.html`)
 - Google Analytics 4: `G-1BWV4GMT77`
 
-Eventos enviados a ambas plataformas: `PageView`, `Lead` / `generate_lead` (con `cta_label`, `value` y `currency: BOB` en los planes), `section_view`, `outbound_click` y `portfolio_open`. Los parámetros UTM, `fbclid` y `gclid` se guardan en `sessionStorage` y se adjuntan a cada evento como `traffic_source`.
+Eventos enviados a ambas plataformas: `PageView`, `Lead` / `generate_lead` (con `cta_label`, `value` y `currency: BOB` en los planes), `Purchase` / `purchase` (venta cerrada), `section_view`, `outbound_click`, `portfolio_open` y `demo_step`. Los parámetros UTM, `fbclid` y `gclid` se guardan en `sessionStorage` y se adjuntan a cada evento como `traffic_source`.
+
+### Registrar una venta cerrada
+
+Abre `https://betrafic.onrender.com/venta.html` (página interna, excluida de `robots.txt` con `noindex`), elige el plan y el monto cobrado, y confirma. Se envía `Purchase` a Meta y `purchase` a GA4 con monto en BOB, plan y origen de campaña; el historial se guarda solo en el `localStorage` del navegador. También admite acceso rápido con `?plan=pro&monto=1500`.
+
+Marca `purchase` como evento clave en GA4 y `Purchase` como evento de optimización en Meta para medir ingresos reales por campaña.
 
 ## Imágenes
 

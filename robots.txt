@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /venta.html
 
 Sitemap: https://betrafic.onrender.com/sitemap.xml
