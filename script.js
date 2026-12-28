@@ -7,7 +7,7 @@
    ===================================================================== */
 const analyticsConfig = {
   metaPixelId: "4240831229530839",
-  ga4Id: ""        // Ejemplo: "G-XXXXXXXXXX"
+  ga4Id: "G-1BWV4GMT77"
 };
 
 function loadAnalytics() {
