@@ -470,6 +470,38 @@
   <a class="whatsapp-float" href="https://wa.me/59167573862?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Betrafic." data-cta="float_whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3 23.6L.9 31.2l7.8-2A15.1 15.1 0 1 0 16 .8Zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-.9.2-.3.4-1.1 1.3-1.3 1.5-.2.2-.5.3-.9.1-.4-.2-1.7-.6-3.3-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.3 6.7 5.9.9.4 1.6.6 2.2.7.9.3 1.7.2 2.3.1.7-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5Z"/></svg>
   </a>
+
+  <div class="agent-widget" id="benet">
+    <button class="agent-toggle" id="benet-toggle" type="button" aria-expanded="false" aria-controls="benet-panel" aria-label="Abrir asistente Benet">
+      <span class="agent-toggle-avatar" aria-hidden="true">B</span>
+      <span class="agent-toggle-text"><b>Benet</b><small>Asistente IA</small></span>
+      <span class="agent-toggle-dot" aria-hidden="true"></span>
+    </button>
+    <div class="agent-panel" id="benet-panel" hidden role="dialog" aria-label="Benet, asistente de Betrafic" aria-modal="false">
+      <div class="agent-head">
+        <div class="agent-head-id">
+          <span class="agent-head-avatar" aria-hidden="true">B</span>
+          <div><p class="agent-name">Benet</p><p class="agent-status"><i></i> Asistente de Betrafic · en línea</p></div>
+        </div>
+        <button class="agent-close" id="benet-close" type="button" aria-label="Cerrar asistente">×</button>
+      </div>
+      <div class="agent-messages" id="benet-messages" aria-live="polite">
+        <div class="agent-msg agent-msg-bot">Hola, soy <strong>Benet</strong>, el asistente de Betrafic. Conozco esta página y puedo ayudarte con planes, servicios, precios, el proceso o ReenWhats. ¿Qué te gustaría saber?</div>
+      </div>
+      <div class="agent-suggestions" id="benet-suggestions" aria-label="Sugerencias">
+        <button type="button" class="agent-suggest" data-q="¿Qué planes tienen?">Planes</button>
+        <button type="button" class="agent-suggest" data-q="¿Qué es ReenWhats?">ReenWhats</button>
+        <button type="button" class="agent-suggest" data-q="¿Cómo es el proceso?">Proceso</button>
+        <button type="button" class="agent-suggest" data-q="¿Cómo contacto?">Contacto</button>
+      </div>
+      <form class="agent-form" id="benet-form">
+        <label class="sr-only" for="benet-input">Escribe tu pregunta para Benet</label>
+        <input id="benet-input" class="agent-input" type="text" maxlength="220" placeholder="Pregúntame sobre Betrafic..." autocomplete="off">
+        <button class="agent-send" type="submit" aria-label="Enviar"><span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </div>
+
   <div class="cookie-bar" id="cookie-bar" hidden role="region" aria-label="Aviso de cookies">
     <p>Usamos cookies y herramientas de medición (Meta Pixel y Google Analytics) para mejorar tu experiencia y medir campañas. Lee nuestro <a href="privacidad.html">aviso de privacidad</a>.</p>
     <button class="cookie-accept" type="button" id="cookie-accept">Entendido</button>

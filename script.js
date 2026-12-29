@@ -370,4 +370,96 @@ if (cookieBar && cookieAccept) {
   });
 }
 
+/* Benet: asistente IA flotante con conocimiento de la landing */
+(function () {
+  const toggle = document.getElementById("benet-toggle");
+  const panel = document.getElementById("benet-panel");
+  const closeBtn = document.getElementById("benet-close");
+  const form = document.getElementById("benet-form");
+  const input = document.getElementById("benet-input");
+  const messages = document.getElementById("benet-messages");
+  const suggestions = document.getElementById("benet-suggestions");
+  if (!toggle || !panel || !form || !input || !messages) return;
+
+  const wa = (text) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+  const knowledge = [
+    { k: ["hola", "buenas", "hey", "saludos", "que tal"], a: () => "¡Hola! Soy Benet 🤖. Puedo contarte sobre los planes, servicios, el proceso, ReenWhats o cómo empezar. ¿Qué necesitas?" },
+    { k: ["quien eres", "que eres", "benet", "tu nombre", "asistente"], a: () => "Soy Benet, el asistente de Betrafic. Conozco esta landing y te ayudo a resolver dudas rápido. Si quieres hablar con una persona, te conecto por WhatsApp." },
+    { k: ["plan", "planes", "precio", "precios", "cuanto", "costo", "cuesta", "bs", "bolivianos", "basico", "pro", "ultra"], a: () => `Tenemos 3 planes (servicio; la pauta publicitaria se paga aparte):\n• <strong>Básico — 499 Bs</strong>: 3 imágenes + 3 carrusel, 5 anuncios, activación desde 25 Bs/día.\n• <strong>Pro — 1.500 Bs</strong> (recomendado): 6 videos, 6 imágenes, 9 carrusel, +15 anuncios, gestión y bono de pauta de respuestas. Mantenimiento opcional 250 Bs.\n• <strong>Ultra Premium — 7.500 Bs</strong>: web + app/CRM + agente IA 24/7, 3 campañas, +45 anuncios, +18 videos, bono 50 imágenes, desde 75 Bs/día. Mantenimiento 250 Bs.\n<a href="${wa("Hola, quiero ayuda para elegir un plan de Betrafic.")}" target="_blank" rel="noopener noreferrer">Pedir recomendación por WhatsApp ↗</a>` },
+    { k: ["basico", "empezar", "barato", "economico"], a: () => `El <strong>Plan Básico (499 Bs)</strong> es ideal para empezar: 3 imágenes publicitarias, 3 de carrusel, 5 anuncios y activación de publicidad (inversión desde 25 Bs/día, aparte). <a href="${wa(planMessages.basico)}" target="_blank" rel="noopener noreferrer">Quiero el Básico ↗</a>` },
+    { k: ["pro", "recomendado", "crecer"], a: () => `El <strong>Plan Pro (1.500 Bs)</strong> es el recomendado: 6 videos de 30 s, 6 imágenes, 9 carrusel, +15 anuncios, gestión de anuncios y bono de pauta de respuestas (presupuesto a elección). Mantenimiento opcional 250 Bs. <a href="${wa(planMessages.pro)}" target="_blank" rel="noopener noreferrer">Quiero el Pro ↗</a>` },
+    { k: ["ultra", "premium", "completo", "sistema", "crm", "agente", "automatiz"], a: () => `El <strong>Ultra Premium (7.500 Bs)</strong> es la solución integral: página web con asistente virtual, app con dashboard/CRM, agente IA 24/7, 3 campañas, +45 anuncios, +18 videos, bono de 50 imágenes y mantenimiento de 250 Bs (pauta desde 75 Bs/día, aparte). <a href="${wa(planMessages.ultra)}" target="_blank" rel="noopener noreferrer">Quiero el Ultra ↗</a>` },
+    { k: ["servicio", "servicios", "hacen", "ofrecen", "publicidad", "contenido", "video", "imagen", "web", "desarrollo"], a: () => "Betrafic ofrece: <strong>Publicidad digital</strong> (campañas y gestión), <strong>Producción de contenido</strong> (videos, imágenes, carruseles), <strong>Inteligencia artificial</strong> (agentes virtuales 24/7) y <strong>Desarrollo web</strong> (páginas y sistemas/CRM)." },
+    { k: ["proceso", "como trabajan", "pasos", "metodo", "trabajan"], a: () => "Trabajamos en 4 pasos: <strong>1. Conversamos</strong> (objetivos y presupuesto) → <strong>2. Diseñamos</strong> (creatividades y campañas) → <strong>3. Lanzamos</strong> (publicidad y herramientas) → <strong>4. Optimizamos</strong> (revisión y ajustes según lo contratado)." },
+    { k: ["reenwhats", "reen", "whats", "captacion", "crm whatsapp"], a: () => `ReenWhats es una app propia de Betrafic para <strong>captación, CRM y preparación de audiencias por WhatsApp</strong> con clasificación de contactos por IA. <a href="https://reenwhats-web.onrender.com/" target="_blank" rel="noopener noreferrer" data-cta="benet_reenwhats">Ver ReenWhats ↗</a>` },
+    { k: ["fundador", "hugo", "quien es hugo", "sobre", "experiencia", "ventas", "resultados"], a: () => "El fundador es <strong>Hugo García</strong>, trafficker autodidacta en La Paz, Bolivia. Ha invertido más de 50.000 Bs en publicidad digital y con estas estrategias se registraron más de 1.000 ventas comercializando productos físicos (MLM y comercios)." },
+    { k: ["habilidades", "diseño", "neuro", "copy", "copywriting", "developer", "developeria"], a: () => "Las habilidades de Hugo son: <strong>Diseño Gráfico</strong>, <strong>Neuro-Marketing</strong>, <strong>Copywriting</strong> y <strong>DeveloperIA</strong> (software + IA). Es la base con la que se construyen las estrategias y productos como ReenWhats." },
+    { k: ["contacto", "whatsapp", "hablar", "empezar", "agendar", "numero", "tel", "escribir"], a: () => `Puedes escribir ahora por WhatsApp al <strong>+591 67573862</strong>. <a href="${wa("Hola, quiero conversar sobre Betrafic.")}" target="_blank" rel="noopener noreferrer" data-cta="benet_whatsapp">Abrir WhatsApp ↗</a> También puedes usar el formulario al final de la página.` },
+    { k: ["mlm", "red", "multinivel"], a: () => `Acompañamos a emprendedores MLM con campañas para captar prospectos y seguimiento. <a href="${wa("Hola, tengo un negocio MLM y quiero información sobre campañas.")}" target="_blank" rel="noopener noreferrer">Hablar por mi negocio MLM ↗</a>` },
+    { k: ["tienda", "comercio", "producto", "vender", "negocio"], a: () => `Acompañamos a tiendas y comerciantes con anuncios para vender productos físicos y atraer clientes. <a href="${wa("Hola, tengo una tienda/comercio y quiero vender más con publicidad.")}" target="_blank" rel="noopener noreferrer">Hablar por mi tienda ↗</a>` },
+    { k: ["pauta", "inversion", "anuncio", "anuncios", "publicidad aparte", "incluye publicidad"], a: () => "La inversión en pauta/anuncios se paga <strong>aparte</strong> del servicio. Referencias: Básico desde 25 Bs/día, Pro a elección del cliente, Ultra desde 75 Bs/día." },
+    { k: ["mantenimiento"], a: () => "El mantenimiento contempla revisión de anuncios y ajustes/cambios de contenido según el alcance. En <strong>Pro</strong> es opcional (250 Bs) y en <strong>Ultra</strong> está incluido como 250 Bs." },
+    { k: ["ubicacion", "donde", "bolivia", "la paz", "pais"], a: () => "Betrafic está en <strong>La Paz, Bolivia</strong> y atiende por WhatsApp al +591 67573862." },
+    { k: ["privacidad", "cookies", "datos"], a: () => 'Puedes ver el <a href="privacidad.html">aviso de privacidad y cookies</a> y el <a href="aviso-legal.html">aviso legal</a>.' },
+    { k: ["gracias", "ok", "genial", "perfecto", "listo"], a: () => "¡Con gusto! Si quieres, dime tu rubro o tu objetivo y te recomiendo el plan ideal. 😊" }
+  ];
+
+  const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").trim();
+  function answerFor(text) {
+    const q = normalize(text);
+    let best = null;
+    let score = 0;
+    knowledge.forEach((item) => {
+      let s = 0;
+      item.k.forEach((kw) => { if (q.includes(normalize(kw))) s += normalize(kw).split(" ").length; });
+      if (s > score) { score = s; best = item; }
+    });
+    if (best && score > 0) return best.a();
+    return `Puedo ayudarte con <strong>planes</strong>, <strong>servicios</strong>, <strong>proceso</strong>, <strong>ReenWhats</strong> o <strong>contacto</strong>. También puedes escribirnos directo: <a href="${wa("Hola, tengo una consulta sobre Betrafic: " + text.slice(0, 120))}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>`;
+  }
+
+  function addMessage(text, who) {
+    const div = document.createElement("div");
+    div.className = `agent-msg ${who === "user" ? "agent-msg-user" : "agent-msg-bot"}`;
+    if (who === "user") div.textContent = text;
+    else div.innerHTML = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function openPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      trackCustom("benet_open", "benet");
+      input.focus({ preventScroll: true });
+    } else {
+      toggle.focus({ preventScroll: true });
+    }
+  }
+
+  toggle.addEventListener("click", () => openPanel(panel.hidden));
+  closeBtn?.addEventListener("click", () => openPanel(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) openPanel(false); });
+
+  function handleQuestion(text) {
+    const q = String(text || "").trim();
+    if (!q) return;
+    addMessage(q, "user");
+    input.value = "";
+    suggestions.hidden = true;
+    trackCustom("benet_question", q.slice(0, 60));
+    window.setTimeout(() => addMessage(answerFor(q), "bot"), 220);
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); handleQuestion(input.value); });
+  suggestions?.querySelectorAll(".agent-suggest").forEach((btn) => {
+    btn.addEventListener("click", () => handleQuestion(btn.dataset.q || btn.textContent));
+  });
+  messages.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-cta]");
+    if (link) trackCustom("outbound_click", link.dataset.cta);
+  });
+})();
+
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
