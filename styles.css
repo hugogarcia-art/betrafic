@@ -312,6 +312,12 @@ body.lightbox-open { overflow: hidden; }
 .agent-name { margin: 0; font-size: 13px; font-weight: 700; color: #f2ece9; }
 .agent-status { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-size: 9px; color: #a9a09b; }
 .agent-status i { width: 6px; height: 6px; border-radius: 50%; background: #65d78d; box-shadow: 0 0 8px #65d78d; }
+.agent-head-actions { display: flex; align-items: center; gap: 8px; }
+.agent-icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; color: #bcb3af; background: rgba(255,255,255,.04); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.agent-icon-btn svg { width: 16px; height: 16px; }
+.agent-icon-btn:hover { color: white; border-color: rgba(255,75,22,.5); }
+.agent-icon-btn.is-active { color: #ffad85; border-color: rgba(255,91,31,.55); background: rgba(255,75,22,.14); }
+.agent-icon-btn.is-listening { color: #fff; border-color: #65d78d; background: rgba(101,215,141,.18); box-shadow: 0 0 0 3px rgba(101,215,141,.1); }
 .agent-close { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; color: #bcb3af; background: rgba(255,255,255,.04); font-size: 18px; line-height: 1; cursor: pointer; }
 .agent-close:hover { color: white; border-color: rgba(255,75,22,.5); }
 .agent-messages { max-height: 300px; overflow-y: auto; display: grid; gap: 10px; padding: 14px; background: #100d0c; }
@@ -325,6 +331,7 @@ body.lightbox-open { overflow: hidden; }
 .agent-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.08); background: #141110; }
 .agent-input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.13); border-radius: 8px; color: white; background: rgba(255,255,255,.04); font: inherit; font-size: 11px; }
 .agent-input::placeholder { color: #8b827e; }
+.agent-mic { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 8px; }
 .agent-send { width: 38px; height: 38px; flex: 0 0 auto; border: none; border-radius: 8px; color: white; background: linear-gradient(135deg, var(--orange-light), #d43a0d); font-size: 15px; cursor: pointer; }
 .agent-send:hover { filter: brightness(1.08); }
 body.cookie-visible .agent-widget { bottom: 150px; }

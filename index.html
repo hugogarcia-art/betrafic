@@ -481,9 +481,14 @@
       <div class="agent-head">
         <div class="agent-head-id">
           <span class="agent-head-avatar" aria-hidden="true">B</span>
-          <div><p class="agent-name">Benet</p><p class="agent-status"><i></i> Asistente de Betrafic · en línea</p></div>
+          <div><p class="agent-name">Benet</p><p class="agent-status" id="benet-status"><i></i> Asistente de Betrafic · en línea</p></div>
         </div>
-        <button class="agent-close" id="benet-close" type="button" aria-label="Cerrar asistente">×</button>
+        <div class="agent-head-actions">
+          <button class="agent-icon-btn" id="benet-voice" type="button" aria-label="Activar voz de Benet" aria-pressed="false" title="Activar voz">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button class="agent-close" id="benet-close" type="button" aria-label="Cerrar asistente">×</button>
+        </div>
       </div>
       <div class="agent-messages" id="benet-messages" aria-live="polite">
         <div class="agent-msg agent-msg-bot">Hola, soy <strong>Benet</strong>, el asistente de Betrafic. Conozco esta página y puedo ayudarte con planes, servicios, precios, el proceso o ReenWhats. ¿Qué te gustaría saber?</div>
@@ -497,6 +502,9 @@
       <form class="agent-form" id="benet-form">
         <label class="sr-only" for="benet-input">Escribe tu pregunta para Benet</label>
         <input id="benet-input" class="agent-input" type="text" maxlength="220" placeholder="Pregúntame sobre Betrafic..." autocomplete="off">
+        <button class="agent-icon-btn agent-mic" id="benet-mic" type="button" aria-label="Hablar con Benet" aria-pressed="false" title="Hablar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v4"/></svg>
+        </button>
         <button class="agent-send" type="submit" aria-label="Enviar"><span aria-hidden="true">↗</span></button>
       </form>
     </div>

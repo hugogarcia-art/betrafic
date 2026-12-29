@@ -370,7 +370,7 @@ if (cookieBar && cookieAccept) {
   });
 }
 
-/* Benet: asistente IA flotante con conocimiento de la landing */
+/* Benet: asistente IA flotante con conocimiento de la landing (texto + voz) */
 (function () {
   const toggle = document.getElementById("benet-toggle");
   const panel = document.getElementById("benet-panel");
@@ -379,6 +379,9 @@ if (cookieBar && cookieAccept) {
   const input = document.getElementById("benet-input");
   const messages = document.getElementById("benet-messages");
   const suggestions = document.getElementById("benet-suggestions");
+  const voiceBtn = document.getElementById("benet-voice");
+  const micBtn = document.getElementById("benet-mic");
+  const statusEl = document.getElementById("benet-status");
   if (!toggle || !panel || !form || !input || !messages) return;
 
   const wa = (text) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -418,6 +421,118 @@ if (cookieBar && cookieAccept) {
     return `Puedo ayudarte con <strong>planes</strong>, <strong>servicios</strong>, <strong>proceso</strong>, <strong>ReenWhats</strong> o <strong>contacto</strong>. También puedes escribirnos directo: <a href="${wa("Hola, tengo una consulta sobre Betrafic: " + text.slice(0, 120))}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>`;
   }
 
+  /* Voz (masculina) + dictado */
+  const synth = window.speechSynthesis;
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let voiceOn = false;
+  let recognition = null;
+  let listening = false;
+
+  try { voiceOn = localStorage.getItem("betrafic_benet_voice") === "on"; } catch {}
+
+  function pickMaleVoice() {
+    const voices = synth?.getVoices?.() || [];
+    const es = voices.filter((v) => /^es([-_]|$)/i.test(v.lang));
+    const pool = es.length ? es : voices;
+    const maleHints = /(male|hombre|mascul|raul|diego|pablo|miguel|carlos|jorge|andres|alvaro|enrique|juan|david|javier|pedro|sergio|tomas|nicolas|oscar)/i;
+    const femaleHints = /(female|mujer|femen|helena|sabina|laura|paulina|monica|lucia|elena|carmen|sofia|conchita)/i;
+    return (
+      pool.find((v) => maleHints.test(v.name) && /^es/i.test(v.lang)) ||
+      pool.find((v) => /^es/i.test(v.lang) && !femaleHints.test(v.name) && /google|microsoft/i.test(v.name)) ||
+      pool.find((v) => /^es[-_]mx/i.test(v.lang) && !femaleHints.test(v.name)) ||
+      pool.find((v) => /^es/i.test(v.lang) && !femaleHints.test(v.name)) ||
+      pool[0] || null
+    );
+  }
+
+  function speak(text) {
+    if (!voiceOn || !synth || !text) return;
+    const plain = String(text).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    if (!plain) return;
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(plain.slice(0, 600));
+    const voice = pickMaleVoice();
+    if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+    else { utter.lang = "es-BO"; }
+    utter.rate = 1;
+    utter.pitch = 0.88;
+    utter.volume = 1;
+    synth.speak(utter);
+  }
+
+  function setStatus(text) {
+    if (!statusEl) return;
+    statusEl.innerHTML = "";
+    const dot = document.createElement("i");
+    statusEl.append(dot, document.createTextNode(" " + text));
+  }
+
+  function syncVoiceUi() {
+    if (voiceBtn) {
+      voiceBtn.classList.toggle("is-active", voiceOn);
+      voiceBtn.setAttribute("aria-pressed", String(voiceOn));
+      voiceBtn.setAttribute("aria-label", voiceOn ? "Desactivar voz de Benet" : "Activar voz de Benet");
+      voiceBtn.title = voiceOn ? "Desactivar voz" : "Activar voz";
+    }
+    if (statusEl && !listening) setStatus(voiceOn ? "Asistente de Betrafic · voz activa" : "Asistente de Betrafic · en línea");
+  }
+
+  if (synth) {
+    synth.addEventListener?.("voiceschanged", syncVoiceUi);
+    synth.getVoices();
+  }
+  if (voiceBtn && !synth) {
+    voiceBtn.style.display = "none";
+  }
+  if (micBtn && !SpeechRec) {
+    micBtn.style.display = "none";
+  }
+
+  voiceBtn?.addEventListener("click", () => {
+    voiceOn = !voiceOn;
+    try { localStorage.setItem("betrafic_benet_voice", voiceOn ? "on" : "off"); } catch {}
+    syncVoiceUi();
+    if (!voiceOn && synth) synth.cancel();
+    if (voiceOn) speak("Hola, soy Benet. ¿En qué puedo ayudarte?");
+    trackCustom("benet_voice", voiceOn ? "on" : "off");
+  });
+
+  function stopListening() {
+    listening = false;
+    micBtn?.classList.remove("is-listening");
+    micBtn?.setAttribute("aria-pressed", "false");
+    syncVoiceUi();
+  }
+
+  micBtn?.addEventListener("click", () => {
+    if (!SpeechRec) return;
+    if (listening && recognition) { recognition.stop(); return; }
+    synth?.cancel();
+    recognition = new SpeechRec();
+    recognition.lang = "es-BO";
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    listening = true;
+    micBtn.classList.add("is-listening");
+    micBtn.setAttribute("aria-pressed", "true");
+    setStatus("Escuchando… háblame");
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      input.value = transcript.trim();
+      const last = event.results[event.results.length - 1];
+      if (last && last.isFinal) {
+        stopListening();
+        handleQuestion(input.value);
+      }
+    };
+    recognition.onerror = () => { stopListening(); setStatus("No pude escucharte. Intenta de nuevo."); };
+    recognition.onend = () => { stopListening(); };
+    try { recognition.start(); trackCustom("benet_mic", "start"); } catch { stopListening(); }
+  });
+
   function addMessage(text, who) {
     const div = document.createElement("div");
     div.className = `agent-msg ${who === "user" ? "agent-msg-user" : "agent-msg-bot"}`;
@@ -425,6 +540,7 @@ if (cookieBar && cookieAccept) {
     else div.innerHTML = text;
     messages.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
+    if (who === "bot") speak(text);
   }
 
   function openPanel(open) {
@@ -432,8 +548,12 @@ if (cookieBar && cookieAccept) {
     toggle.setAttribute("aria-expanded", String(open));
     if (open) {
       trackCustom("benet_open", "benet");
+      syncVoiceUi();
       input.focus({ preventScroll: true });
     } else {
+      if (synth) synth.cancel();
+      if (recognition && listening) try { recognition.stop(); } catch {}
+      stopListening();
       toggle.focus({ preventScroll: true });
     }
   }
@@ -447,7 +567,7 @@ if (cookieBar && cookieAccept) {
     if (!q) return;
     addMessage(q, "user");
     input.value = "";
-    suggestions.hidden = true;
+    if (suggestions) suggestions.hidden = true;
     trackCustom("benet_question", q.slice(0, 60));
     window.setTimeout(() => addMessage(answerFor(q), "bot"), 220);
   }
@@ -460,6 +580,8 @@ if (cookieBar && cookieAccept) {
     const link = e.target.closest("a[data-cta]");
     if (link) trackCustom("outbound_click", link.dataset.cta);
   });
+
+  syncVoiceUi();
 })();
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
