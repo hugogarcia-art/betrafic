@@ -31,6 +31,9 @@
     "description": "Publicidad digital, producción de contenido y soluciones de inteligencia artificial para negocios.",
     "telephone": "+59167573862",
     "address": { "@type": "PostalAddress", "addressCountry": "BO", "addressLocality": "La Paz" },
+        "areaServed": "Bolivia",
+    "sameAs": ["https://reenwhats-web.onrender.com/"],
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+59167573862", "contactType": "sales", "availableLanguage": ["es"]},
     "founder": {
       "@type": "Person",
       "name": "Hugo García",
@@ -39,8 +42,24 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "¿La inversión en anuncios está incluida en el precio del plan?", "acceptedAnswer": {"@type": "Answer", "text": "No. El precio corresponde al servicio del paquete; el presupuesto que se invierte en anuncios se paga por separado y directamente para la publicidad."}},
+      {"@type": "Question", "name": "¿Cuánto debo invertir diariamente en publicidad?", "acceptedAnswer": {"@type": "Answer", "text": "El Plan Básico parte desde 25 Bs al día y el Ultra Premium desde 75 Bs al día. En el Plan Pro, puedes elegir el presupuesto. La inversión se conversa según tus objetivos."}},
+      {"@type": "Question", "name": "¿Puedo elegir cuánto invertir en mis campañas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El presupuesto publicitario se define contigo y es independiente del precio del servicio."}},
+      {"@type": "Question", "name": "¿Qué incluye el mantenimiento?", "acceptedAnswer": {"@type": "Answer", "text": "En los planes que lo ofrecen, contempla la revisión de la gestión de anuncios y ajustes o cambios de contenido según el alcance acordado. El mantenimiento es opcional en el Plan Pro."}},
+      {"@type": "Question", "name": "¿Cómo comienzo a trabajar con Betrafic?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos por WhatsApp con el plan que te interesa. Conversaremos sobre tu negocio, tus objetivos y los próximos pasos."}},
+      {"@type": "Question", "name": "¿El agente de inteligencia artificial puede atender consultas las 24 horas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El agente del Plan Ultra Premium está diseñado para atender consultas 24/7 y apoyar la atención de tu negocio."}},
+      {"@type": "Question", "name": "¿Qué es ReenWhats y cómo puedo verlo?", "acceptedAnswer": {"@type": "Answer", "text": "Es una aplicación propia de Betrafic para captar contactos de WhatsApp, organizarlos en un CRM y preparar audiencias con clasificación por IA. Puedes abrirla en https://reenwhats-web.onrender.com/."}}
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/1797972171195.jpg.webp" type="image/webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="analytics.js" defer></script>
@@ -492,12 +511,13 @@
       </div>
       <div class="agent-messages" id="benet-messages" aria-live="polite">
         <div class="agent-msg agent-msg-bot">Hola, soy <strong>Benet</strong>, el asistente de Betrafic. Conozco esta página y puedo ayudarte con planes, servicios, precios, el proceso o ReenWhats. ¿Qué te gustaría saber?</div>
+        <div class="agent-msg agent-msg-bot agent-msg-note">Puedo equivocarme; para una cotización exacta te conecto con Hugo por WhatsApp.</div>
       </div>
       <div class="agent-suggestions" id="benet-suggestions" aria-label="Sugerencias">
         <button type="button" class="agent-suggest" data-q="¿Qué planes tienen?">Planes</button>
         <button type="button" class="agent-suggest" data-q="¿Qué es ReenWhats?">ReenWhats</button>
         <button type="button" class="agent-suggest" data-q="¿Cómo es el proceso?">Proceso</button>
-        <button type="button" class="agent-suggest" data-q="¿Cómo contacto?">Contacto</button>
+        <button type="button" class="agent-suggest agent-suggest-human" data-q="Quiero hablar con Hugo">Hablar con Hugo</button>
       </div>
       <form class="agent-form" id="benet-form">
         <label class="sr-only" for="benet-input">Escribe tu pregunta para Benet</label>

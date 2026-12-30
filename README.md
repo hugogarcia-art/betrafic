@@ -12,6 +12,7 @@ Landing page estática de Betrafic, desarrollada con HTML, CSS y JavaScript puro
 - `venta.html`: registro interno de ventas cerradas (no indexada).
 - `privacidad.html`: aviso de privacidad y cookies.
 - `aviso-legal.html`: titularidad y condiciones.
+- `404.html`: p?gina de error con retorno al inicio y WhatsApp.
 
 ### Decisiones de planes y contacto
 
@@ -59,14 +60,19 @@ Abre `https://betrafic.onrender.com/venta.html` (excluida en `robots.txt` con `n
 
 Marca `purchase` como evento clave en GA4 y `Purchase` como evento de optimización en Meta.
 
+### Benet (asistente IA)
+
+Widget flotante con base de conocimiento de la landing (planes, servicios, proceso, ReenWhats, contacto, rubros). Incluye **voz masculina** (Web Speech Synthesis, activaci?n manual), **dictado por micr?fono** (SpeechRecognition, seg?n navegador) y bot?n **"Hablar con Hugo"** que abre WhatsApp. Funciona 100% est?tico; para respuestas con LLM real se puede conectar un endpoint m?s adelante.
+
 ## Configuración pendiente en consolas externas
 
 Estas tareas dependen de tus accesos y no se resuelven desde el código:
 
 1. **Google Search Console:** verifica `betrafic.onrender.com` (método de etiqueta HTML: pega el `content` en el comentario del `<head>` de `index.html`; o sube el archivo HTML que te entregue Google a la raíz), envía `https://betrafic.onrender.com/sitemap.xml` y revisa *Rendimiento → Consultas*.
-2. **CAPI de Meta:** `TEST10762` es un **código de prueba de servidor**; no va en el Pixel del navegador (marcaría los eventos reales como prueba). Cuando tengas un endpoint CAPI con token, envía los mismos `event_id` que genera `analytics.js` para deduplicar y usa `TEST10762` solo durante las pruebas.
-3. **TikTok / Google Ads:** pega los IDs en `analyticsConfig` y configura las etiquetas de conversión en cada plataforma.
-4. **Looker Studio:** crea un informe con conectores de **GA4** (`generate_lead`, `purchase`), **Meta Ads** (eventos `Lead`, `Purchase`) y **Google Sheets** subiendo `betrafic-ventas.csv` (exportado desde `venta.html`) para cruzar ingresos por campaña, botón y rubro.
+2. **GA4 / Meta:** marca `purchase` y `generate_lead` como eventos/conversiones clave y verifica el dominio en Meta Business Settings.
+3. **CAPI de Meta:** `TEST10762` es un **código de prueba de servidor**; no va en el Pixel del navegador (marcaría los eventos reales como prueba). Cuando tengas un endpoint CAPI con token, envía los mismos `event_id` que genera `analytics.js` para deduplicar y usa `TEST10762` solo durante las pruebas.
+4. **TikTok / Google Ads:** pega los IDs en `analyticsConfig` y configura las etiquetas de conversión en cada plataforma.
+5. **Looker Studio:** crea un informe con conectores de **GA4** (`generate_lead`, `purchase`), **Meta Ads** (eventos `Lead`, `Purchase`) y **Google Sheets** subiendo `betrafic-ventas.csv` (exportado desde `venta.html`) para cruzar ingresos por campaña, botón y rubro.
 
 ## Imágenes
 

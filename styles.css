@@ -324,6 +324,7 @@ body.lightbox-open { overflow: hidden; }
 .agent-msg { max-width: 88%; padding: 10px 12px; border-radius: 10px; font-size: 11px; line-height: 1.7; }
 .agent-msg-bot { justify-self: start; color: #ddd5d1; background: #1d1817; border: 1px solid rgba(255,255,255,.07); border-bottom-left-radius: 3px; }
 .agent-msg-user { justify-self: end; color: #fff2ee; background: linear-gradient(135deg, #c53a10, #a82d08); border-bottom-right-radius: 3px; }
+.agent-msg-note { font-size: 10px; color: #b7afa9; background: #181413; }
 .agent-msg a { color: #ffb18c; text-decoration: underline; text-underline-offset: 2px; }
 .agent-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; background: #100d0c; }
 .agent-suggest { padding: 6px 10px; border: 1px solid rgba(255,91,31,.32); border-radius: 999px; color: #ffad85; background: rgba(255,75,22,.08); font-size: 9px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
